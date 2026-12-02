@@ -200,8 +200,8 @@ export const partnershipBenefits: PartnershipBenefit[] = [
 export const contactChannels: ContactChannel[] = [
   {
     label: "Email",
-    value: "sbillaa@gmail.com",
-    href: "mailto:sbillaa@gmail.com",
+    value: "Hello@haibanana.com",
+    href: "mailto:Hello@haibanana.com",
   },
   {
     label: "Telepon",
