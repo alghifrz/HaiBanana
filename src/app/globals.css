@@ -109,7 +109,7 @@
 
 .hero-media {
   animation: hero-media-in 1.4s var(--ease-spring) both;
-  transform-origin: 70% center;
+  transform-origin: center bottom;
   will-change: transform, filter;
 }
 
