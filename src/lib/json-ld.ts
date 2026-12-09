@@ -70,16 +70,17 @@ export function buildJsonLd(siteContent: SiteContent, products: Product[]) {
         name: "Produk Pisang Haibanana",
         url: `${siteUrl}/#product`,
         numberOfItems: products.length,
+        // Bukan @type Product — Google Product snippets wajib offers/price.
+        // Katalog B2B tanpa harga publik; ItemList + Thing cukup untuk konteks, tanpa error GSC.
         itemListElement: products.map((product, index) => ({
           "@type": "ListItem",
           position: index + 1,
           item: {
-            "@type": "Product",
+            "@type": "Thing",
+            "@id": `${siteUrl}/#product-${product.id}`,
             name: product.name,
-            description: product.details,
+            description: product.description,
             image: absoluteUrl(siteUrl, product.image),
-            brand: { "@type": "Brand", name: site.name },
-            category: product.category ?? "Pisang Cavendish",
           },
         })),
       },
