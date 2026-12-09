@@ -6,10 +6,26 @@ import { OurProcess } from "@/components/process/OurProcess";
 import { Partnership } from "@/components/partnership/Partnership";
 import { Contact } from "@/components/contact/Contact";
 import { Footer } from "@/components/footer/Footer";
+import { PreviewBanner } from "@/components/preview/PreviewBanner";
+import { PublicContentProvider } from "@/context/PublicContentContext";
+import { isPreviewActive } from "@/lib/admin/preview";
+import { readProducts, readSiteContent } from "@/lib/content/store";
 
-export default function Home() {
+export default async function Home() {
+  const [site, products, preview] = await Promise.all([
+    readSiteContent(),
+    readProducts(),
+    isPreviewActive(),
+  ]);
+
+  const previewStyle = preview
+    ? ({ "--preview-banner": "2.75rem" } as React.CSSProperties)
+    : undefined;
+
   return (
-    <>
+    <PublicContentProvider value={{ site, products }}>
+      <div style={previewStyle}>
+      <PreviewBanner />
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:rounded-2xl focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:text-cream"
@@ -33,6 +49,7 @@ export default function Home() {
       </main>
 
       <Footer />
-    </>
+      </div>
+    </PublicContentProvider>
   );
 }

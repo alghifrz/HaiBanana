@@ -1,14 +1,17 @@
 import { ImageResponse } from "next/og";
-import { site } from "@/data/site";
 
-export const alt = `${site.name} — ${site.title}`;
+import { readSiteContent } from "@/lib/content/store";
+
+export const alt = "Haibanana";
 export const size = {
   width: 1200,
   height: 630,
 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  const { site } = await readSiteContent();
+
   return new ImageResponse(
     (
       <div
@@ -85,7 +88,7 @@ export default function OpenGraphImage() {
                 lineHeight: 1.35,
               }}
             >
-              Grade A, B, C, dan Frozen Banana untuk ritel, F&B, dan UMKM.
+              {site.tagline}
             </div>
           </div>
 

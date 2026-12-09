@@ -4,10 +4,11 @@ import { useState } from "react";
 import { Reveal } from "@/components/ui/Reveal";
 import { ProductCard } from "@/components/products/ProductCard";
 import { ProductModal } from "@/components/products/ProductModal";
-import { products } from "@/data/products";
+import { usePublicContent } from "@/context/PublicContentContext";
 import type { Product } from "@/types/product";
 
 export function ProductCatalog() {
+  const { products } = usePublicContent();
   const [selected, setSelected] = useState<Product | null>(null);
 
   return (

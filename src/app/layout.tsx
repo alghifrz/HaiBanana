@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Geist, Geist_Mono } from "next/font/google";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { getSiteUrl, site } from "@/data/site";
+import { getSiteUrl } from "@/data/site";
+import { readSiteContent } from "@/lib/content/store";
 import "./globals.css";
+
+export const dynamic = "force-dynamic";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,66 +23,69 @@ const fraunces = Fraunces({
   axes: ["SOFT", "WONK", "opsz"],
 });
 
-const siteUrl = getSiteUrl();
-const title = `${site.name} | ${site.title}`;
-
 export const viewport: Viewport = {
   themeColor: "#faf7ef",
 };
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: title,
-    template: `%s | ${site.name}`,
-  },
-  description: site.description,
-  keywords: [...site.keywords],
-  applicationName: site.name,
-  authors: [{ name: site.name, url: siteUrl }],
-  creator: site.name,
-  publisher: site.name,
-  category: "agriculture",
-  icons: {
-    icon: "/images/brand/iconWebp.webp",
-    apple: "/images/brand/iconWebp.webp",
-  },
-  alternates: {
-    canonical: "/",
-    languages: {
-      "id-ID": "/",
-      "x-default": "/",
+export async function generateMetadata(): Promise<Metadata> {
+  const { site } = await readSiteContent();
+  const siteUrl = getSiteUrl(site.url);
+  const title = `${site.name} | ${site.title}`;
+
+  return {
+    metadataBase: new URL(siteUrl),
+    title: {
+      default: title,
+      template: `%s | ${site.name}`,
     },
-  },
-  openGraph: {
-    type: "website",
-    locale: site.locale,
-    url: "/",
-    siteName: site.name,
-    title,
     description: site.description,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description: site.description,
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
+    keywords: [...site.keywords],
+    applicationName: site.name,
+    authors: [{ name: site.name, url: siteUrl }],
+    creator: site.name,
+    publisher: site.name,
+    category: "agriculture",
+    icons: {
+      icon: "/images/brand/iconWebp.webp",
+      apple: "/images/brand/iconWebp.webp",
+    },
+    alternates: {
+      canonical: "/",
+      languages: {
+        "id-ID": "/",
+        "x-default": "/",
+      },
+    },
+    openGraph: {
+      type: "website",
+      locale: site.locale,
+      url: "/",
+      siteName: site.name,
+      title,
+      description: site.description,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: site.description,
+    },
+    robots: {
       index: true,
       follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
     },
-  },
-  other: {
-    "geo.region": "ID-JI",
-    "geo.placename": "Jombang, Jawa Timur",
-  },
-};
+    other: {
+      "geo.region": "ID-JI",
+      "geo.placename": "Jombang, Jawa Timur",
+    },
+  };
+}
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

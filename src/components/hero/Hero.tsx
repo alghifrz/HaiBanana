@@ -3,10 +3,11 @@ import { Container } from "@/components/ui/Container";
 import { AnchorButton } from "@/components/ui/AnchorButton";
 import { Reveal } from "@/components/ui/Reveal";
 import { ArrowRightIcon, WhatsAppIcon } from "@/components/ui/icons";
-import { hero, site, whatsapp } from "@/data/site";
+import { readSiteContent } from "@/lib/content/store";
 
 /** Fixed hero backdrop — tidak ikut scroll; section di bawah menutupinya saat di-scroll. */
-export function HeroBackdrop() {
+export async function HeroBackdrop() {
+  const { hero } = await readSiteContent();
   return (
     <div
       aria-hidden
@@ -26,7 +27,9 @@ export function HeroBackdrop() {
   );
 }
 
-export function Hero() {
+export async function Hero() {
+  const { hero, site, whatsapp } = await readSiteContent();
+
   return (
     <section
       id="home"

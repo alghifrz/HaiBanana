@@ -3,7 +3,7 @@
 import { Container } from "@/components/ui/Container";
 import { SectionLink } from "@/components/ui/SectionLink";
 import { WhatsAppIcon } from "@/components/ui/icons";
-import { contactChannels, navItems, whatsapp } from "@/data/site";
+import { usePublicContent } from "@/context/PublicContentContext";
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -12,11 +12,14 @@ interface MobileMenuProps {
 }
 
 export function MobileMenu({ isOpen, activeSection, onNavigate }: MobileMenuProps) {
+  const { site: siteBundle } = usePublicContent();
+  const { contactChannels, navItems, whatsapp } = siteBundle;
+
   return (
     <div
       id="mobile-navigation"
       inert={!isOpen}
-      className={`fixed inset-x-0 top-[calc(4rem+env(safe-area-inset-top))] bottom-0 z-40 overflow-y-auto overscroll-contain border-t border-ink/8 bg-cream transition-[opacity,transform] duration-320 ease-spring-out md:top-[calc(5rem+env(safe-area-inset-top))] lg:hidden ${
+      className={`fixed inset-x-0 top-[calc(4rem+var(--preview-banner,0px)+env(safe-area-inset-top))] bottom-0 z-40 overflow-y-auto overscroll-contain border-t border-ink/8 bg-cream transition-[opacity,transform,top] duration-320 ease-spring-out md:top-[calc(5rem+var(--preview-banner,0px)+env(safe-area-inset-top))] lg:hidden ${
         isOpen
           ? "translate-y-0 opacity-100"
           : "pointer-events-none -translate-y-3 opacity-0"

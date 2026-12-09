@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
-import { processSection, processSteps } from "@/data/site";
+import { readSiteContent } from "@/lib/content/store";
 
 const processPhotos = [
   { src: "/images/process/gbr.webp", label: "Sortasi", alt: "Proses sortasi pisang Haibanana" },
@@ -9,7 +9,9 @@ const processPhotos = [
   { src: "/images/bahan/truk.webp", label: "Distribusi", alt: "Proses pengiriman pisang Haibanana" },
 ];
 
-export function OurProcess() {
+export async function OurProcess() {
+  const { processSection, processSteps } = await readSiteContent();
+
   return (
     <section
       id="our-process"

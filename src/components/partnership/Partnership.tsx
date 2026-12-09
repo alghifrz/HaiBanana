@@ -3,9 +3,11 @@ import { AnchorButton } from "@/components/ui/AnchorButton";
 import { Reveal } from "@/components/ui/Reveal";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { PartnerCard } from "@/components/partnership/PartnerCard";
-import { partnership, partnershipBenefits } from "@/data/site";
+import { readSiteContent } from "@/lib/content/store";
 
-export function Partnership() {
+export async function Partnership() {
+  const { partnership, partnershipBenefits } = await readSiteContent();
+
   return (
     <section
       id="partnership"

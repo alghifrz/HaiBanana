@@ -2,14 +2,15 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { contactChannels } from "@/data/site";
+import { usePublicContent } from "@/context/PublicContentContext";
 
 const inputClass =
   "w-full rounded-xl border border-ink/12 bg-cream px-4 py-3 text-sm leading-normal text-ink transition-[border-color,background-color] duration-200 ease-soft-out placeholder:text-stone/55 hover:border-ink/22 focus:border-primary focus:bg-white focus:outline-none";
 
-const mailTarget = contactChannels.find((channel) => channel.label === "Email");
-
 export function ContactForm() {
+  const { site: siteBundle } = usePublicContent();
+  const { contactChannels } = siteBundle;
+  const mailTarget = contactChannels.find((channel) => channel.label === "Email");
   const [isHandedOff, setIsHandedOff] = useState(false);
 
   /**

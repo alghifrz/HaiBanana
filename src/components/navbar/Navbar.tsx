@@ -6,7 +6,7 @@ import { Logo } from "@/components/ui/Logo";
 import { SectionLink } from "@/components/ui/SectionLink";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { MobileMenu } from "@/components/navbar/MobileMenu";
-import { navItems, site, whatsapp } from "@/data/site";
+import { usePublicContent } from "@/context/PublicContentContext";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 
 function unlockPageScroll() {
@@ -15,12 +15,14 @@ function unlockPageScroll() {
 }
 
 export function Navbar() {
+  const { site: siteBundle } = usePublicContent();
+  const { navItems, site, whatsapp } = siteBundle;
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const sectionIds = useMemo(
     () => navItems.map((item) => item.sectionId).filter((id): id is string => Boolean(id)),
-    [],
+    [navItems],
   );
   const activeSection = useScrollSpy(sectionIds);
 
@@ -77,7 +79,7 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,backdrop-filter,border-color,box-shadow] duration-320 ease-soft-out ${chromeClass}`}
+        className={`fixed inset-x-0 top-[calc(var(--preview-banner,0px)+env(safe-area-inset-top))] z-50 transition-[background-color,backdrop-filter,border-color,box-shadow,top] duration-320 ease-soft-out ${chromeClass}`}
       >
         <Container>
           <div className="flex h-16 items-center justify-between gap-4 md:h-20">

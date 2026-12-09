@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
-import { site } from "@/data/site";
+
+import { usePublicContent } from "@/context/PublicContentContext";
 
 interface LogoProps {
   /** "dark" renders a white knockout for use on dark backgrounds. */
@@ -9,12 +12,14 @@ interface LogoProps {
 }
 
 export function Logo({ tone = "light", priority = false, className = "" }: LogoProps) {
+  const {
+    site: { site },
+  } = usePublicContent();
+
   return (
     <Image
       src="/images/brand/logoW.webp"
       alt={`${site.name} — ${site.tagline}`}
-      // Declared at display scale (source is 1853x415) so the optimizer serves
-      // a small file instead of the full-size asset.
       width={371}
       height={83}
       priority={priority}

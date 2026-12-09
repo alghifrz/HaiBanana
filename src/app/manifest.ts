@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/data/site";
 
-export default function manifest(): MetadataRoute.Manifest {
+import { readSiteContent } from "@/lib/content/store";
+
+export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  const { site } = await readSiteContent();
   return {
     name: site.name,
     short_name: site.name,

@@ -2,7 +2,7 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { ContactForm } from "@/components/contact/ContactForm";
-import { contactChannels } from "@/data/site";
+import { readSiteContent } from "@/lib/content/store";
 import type { ContactChannel } from "@/types/content";
 
 const valueClassName =
@@ -27,7 +27,9 @@ function ContactValue({ channel }: { channel: ContactChannel }) {
   return link;
 }
 
-export function Contact() {
+export async function Contact() {
+  const { contactChannels } = await readSiteContent();
+
   return (
     <section
       id="contact"

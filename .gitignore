@@ -40,3 +40,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Admin preview drafts (not published)
+content/.preview-site.json
+content/.preview-products.json

@@ -1,9 +1,10 @@
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
 import { SectionLink } from "@/components/ui/SectionLink";
-import { contactChannels, location, navItems, site } from "@/data/site";
+import { readSiteContent } from "@/lib/content/store";
 
-export function Footer() {
+export async function Footer() {
+  const { contactChannels, location, navItems, site } = await readSiteContent();
   const year = new Date().getFullYear();
 
   return (

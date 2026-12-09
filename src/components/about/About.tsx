@@ -1,9 +1,11 @@
 import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
-import { about, aboutValues } from "@/data/site";
+import { readSiteContent } from "@/lib/content/store";
 
-export function About() {
+export async function About() {
+  const { about, aboutValues } = await readSiteContent();
+
   return (
     <section id="about" aria-labelledby="about-heading" className="bg-cream-deep py-16 md:py-24 lg:py-28">
       <Container>

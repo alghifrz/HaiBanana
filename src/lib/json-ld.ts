@@ -1,26 +1,28 @@
-import { products } from "@/data/products";
-import { contactChannels, getSiteUrl, location, site } from "@/data/site";
+import type { SiteContent } from "@/types/site-content";
+import type { Product } from "@/types/product";
+import { getSiteUrl } from "@/data/site";
 
-function absoluteUrl(path: string) {
+function absoluteUrl(siteUrl: string, path: string) {
   if (path.startsWith("http://") || path.startsWith("https://")) return path;
-  return `${getSiteUrl()}${path.startsWith("/") ? path : `/${path}`}`;
+  return `${siteUrl}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
-const email = contactChannels.find((channel) => channel.label === "Email")?.value;
-const telephone = contactChannels.find((channel) => channel.label === "Telepon")?.value;
+export function buildJsonLd(siteContent: SiteContent, products: Product[]) {
+  const { site, location, contactChannels } = siteContent;
+  const siteUrl = getSiteUrl(site.url);
 
-export function getJsonLd() {
-  const url = getSiteUrl();
-  const logo = absoluteUrl("/images/brand/logo-haibanana.webp");
+  const email = contactChannels.find((channel) => channel.label === "Email")?.value;
+  const telephone = contactChannels.find((channel) => channel.label === "Telepon")?.value;
+  const logo = absoluteUrl(siteUrl, "/images/brand/logo-haibanana.webp");
 
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": ["Organization", "LocalBusiness"],
-        "@id": `${url}/#organization`,
+        "@id": `${siteUrl}/#organization`,
         name: site.name,
-        url,
+        url: siteUrl,
         logo,
         image: logo,
         description: site.description,
@@ -44,29 +46,29 @@ export function getJsonLd() {
       },
       {
         "@type": "WebSite",
-        "@id": `${url}/#website`,
-        url,
+        "@id": `${siteUrl}/#website`,
+        url: siteUrl,
         name: site.name,
         description: site.description,
         inLanguage: "id-ID",
-        publisher: { "@id": `${url}/#organization` },
+        publisher: { "@id": `${siteUrl}/#organization` },
       },
       {
         "@type": "WebPage",
-        "@id": `${url}/#webpage`,
-        url,
+        "@id": `${siteUrl}/#webpage`,
+        url: siteUrl,
         name: `${site.name} | ${site.title}`,
         description: site.description,
         inLanguage: "id-ID",
-        isPartOf: { "@id": `${url}/#website` },
-        about: { "@id": `${url}/#organization` },
-        primaryImageOfPage: absoluteUrl("/images/hero/hero-banner.webp"),
+        isPartOf: { "@id": `${siteUrl}/#website` },
+        about: { "@id": `${siteUrl}/#organization` },
+        primaryImageOfPage: absoluteUrl(siteUrl, "/images/hero/hero-banner.webp"),
       },
       {
         "@type": "ItemList",
-        "@id": `${url}/#products`,
+        "@id": `${siteUrl}/#products`,
         name: "Produk Pisang Haibanana",
-        url: `${url}/#product`,
+        url: `${siteUrl}/#product`,
         numberOfItems: products.length,
         itemListElement: products.map((product, index) => ({
           "@type": "ListItem",
@@ -75,7 +77,7 @@ export function getJsonLd() {
             "@type": "Product",
             name: product.name,
             description: product.details,
-            image: absoluteUrl(product.image),
+            image: absoluteUrl(siteUrl, product.image),
             brand: { "@type": "Brand", name: site.name },
             category: product.category ?? "Pisang Cavendish",
           },
