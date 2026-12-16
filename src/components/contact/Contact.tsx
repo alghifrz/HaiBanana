@@ -27,9 +27,27 @@ function ContactValue({ channel }: { channel: ContactChannel }) {
   return link;
 }
 
+
+
 export async function Contact() {
   const { contactChannels } = await readSiteContent();
+  
+  type Channel = (typeof contactChannels)[number];
 
+  const groupedChannels = contactChannels.reduce<
+    { label: string; items: Channel[] }[]
+  >((groups, channel) => {
+    const label = channel.label.startsWith("Telepon") ? "Telepon & WhatsApp" : channel.label;
+    const group = groups.find((g) => g.label === label);
+
+    if (group) {
+      group.items.push(channel);
+    } else {
+      groups.push({ label, items: [channel] });
+    }
+
+    return groups;
+  }, []);
   return (
     <section
       id="contact"
@@ -75,41 +93,48 @@ export async function Contact() {
             </Reveal>
 
             <dl className="mt-10 space-y-3 sm:mt-12">
-              {contactChannels.map((channel, index) => {
-                const isLink = !channel.href.startsWith("#");
+              {groupedChannels.map((group, index) => (
+                <Reveal key={group.label} delay={index * 50}>
+                  <div className="rounded-2xl border border-primary/10 bg-white/60 px-5 py-4 transition-all duration-300 ease-spring-out hover:border-primary/25 hover:bg-white hover:shadow-lg hover:shadow-primary/5 sm:px-6 sm:py-5">
+                    <dt className="text-xs font-medium tracking-wide text-stone uppercase">
+                      {group.label}
+                    </dt>
 
-                return (
-                  <Reveal key={channel.label} delay={index * 50}>
-                    <div className="group flex items-center justify-between gap-4 rounded-2xl border border-primary/10 bg-white/60 px-5 py-4 transition-all duration-300 ease-spring-out hover:border-primary/25 hover:bg-white hover:shadow-lg hover:shadow-primary/5 sm:px-6 sm:py-5">
-                      <div className="min-w-0">
-                        <dt className="text-xs font-medium tracking-wide text-stone uppercase">
-                          {channel.label}
-                        </dt>
-                        <dd className="mt-1.5 break-words">
+                    {group.items.map((channel) => {
+                      const isLink = !channel.href.startsWith("#");
+
+                      return (
+                        <dd
+                          key={`${channel.label}-${channel.value}`}
+                          className="group/item mt-1.5 flex items-center justify-between gap-4"
+                        >
+                          <div className="min-w-0 break-words">
+                            {isLink ? (
+                              <ContactValue channel={channel} />
+                            ) : (
+                              <span className="font-display text-lg font-medium tracking-[-0.02em] text-ink sm:text-xl">
+                                {channel.value}
+                              </span>
+                            )}
+                          </div>
+
                           {isLink ? (
-                            <ContactValue channel={channel} />
-                          ) : (
-                            <span className="font-display text-lg font-medium tracking-[-0.02em] text-ink sm:text-xl">
-                              {channel.value}
-                            </span>
-                          )}
+                            <a
+                              href={channel.href}
+                              target={channel.href.startsWith("http") ? "_blank" : undefined}
+                              rel="noopener noreferrer"
+                              aria-label={`${channel.label}: ${channel.value}`}
+                              className="grid size-9 shrink-0 -rotate-45 place-items-center rounded-full bg-primary/10 text-primary transition-all duration-300 group-hover/item:rotate-0 group-hover/item:bg-primary group-hover/item:text-cream"
+                            >
+                              <ArrowRightIcon />
+                            </a>
+                          ) : null}
                         </dd>
-                      </div>
-
-                      {isLink ? (
-                        <span
-                          aria-hidden="true"
-                          className="grid size-9 shrink-0 -rotate-45 place-items-center rounded-full bg-primary/10 text-primary transition-all duration-300 group-hover:rotate-0 group-hover:bg-primary group-hover:text-cream"
-                        > 
-                        <a href={channel.href} target="_blank" rel="noopener noreferrer">
-                          <ArrowRightIcon />
-                        </a>
-                        </span>
-                      ) : null}
-                    </div>
-                  </Reveal>
-                );
-              })}
+                      );
+                    })}
+                  </div>
+                </Reveal>
+              ))}
             </dl>
           </div>
 

@@ -32,6 +32,12 @@ export interface WhatsappLink {
   href: string;
 }
 
+export interface WhatsappLink2 {
+  label: string;
+  number: string;
+  href: string;
+}
+
 export interface HeroContent {
   headline: { text: string; tone: "primary" | "accent" }[];
   description: string;
@@ -53,6 +59,7 @@ export interface SiteContent {
   site: SiteMeta;
   location: LocationInfo;
   whatsapp: WhatsappLink;
+  whatsapp2: WhatsappLink2;
   navItems: NavItem[];
   hero: HeroContent;
   about: AboutContent;

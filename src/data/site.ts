@@ -8,6 +8,7 @@ const bundle = siteBundle as SiteContent;
 export const site = bundle.site;
 export const location = bundle.location;
 export const whatsapp = bundle.whatsapp;
+export const whatsapp2 = bundle.whatsapp2;
 export const navItems = bundle.navItems;
 export const hero = bundle.hero;
 export const about = bundle.about;
