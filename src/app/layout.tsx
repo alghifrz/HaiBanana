@@ -46,8 +46,12 @@ export async function generateMetadata(): Promise<Metadata> {
     publisher: site.name,
     category: "agriculture",
     icons: {
-      icon: "/images/brand/iconWebp.webp",
-      apple: "/images/brand/iconWebp.webp",
+      icon: [
+        { url: "/images/brand/icon.png", type: "image/png", sizes: "192x192" },
+        { url: "/images/brand/icon.png", type: "image/png", sizes: "32x32" },
+      ],
+      shortcut: "/images/brand/icon.png",
+      apple: "/images/brand/icon.png",
     },
     alternates: {
       canonical: "/",

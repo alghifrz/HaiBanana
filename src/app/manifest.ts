@@ -15,9 +15,14 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
     lang: "id",
     icons: [
       {
-        src: "/images/brand/icon.webp",
+        src: "/images/brand/icon.png",
         sizes: "192x192",
-        type: "image/webp",
+        type: "image/png",
+      },
+      {
+        src: "/images/brand/icon.png",
+        sizes: "512x512",
+        type: "image/png",
       },
     ],
   };
